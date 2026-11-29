@@ -10,13 +10,13 @@ A beginner automation project: a Siemens S7-300 PLC program that runs a conveyor
 
 ## Tools
 
-| Tool | Details |
-|---|---|
-| SIMATIC Manager (STEP 7 V5.x) | PLC programming and hardware configuration |
-| PLC | SIMATIC 300 Station – CPU 312 |
-| S7-PLCSIM | PLC simulation |
-| Factory I/O | 3D plant simulation – driver: Siemens S7-PLCSIM |
-| Programming language | LAD (exported as STL source) |
+| Tool | Version | Use |
+|---|---|---|
+| SIMATIC Manager – STEP 7 Professional 2021 | V5.7 | PLC programming and hardware configuration |
+| S7-PLCSIM | V5.4 SP8 | PLC simulation |
+| Factory I/O (Ultimate Edition) | v2.4.3 | 3D plant simulation – driver: Siemens S7-PLCSIM |
+| PLC | SIMATIC 300 Station – CPU 312 | Target hardware (simulated) |
+| Programming language | LAD | Exported as STL source |
 
 ---
 
