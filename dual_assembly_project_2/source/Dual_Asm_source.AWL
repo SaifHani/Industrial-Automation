@@ -1,0 +1,211 @@
+ORGANIZATION_BLOCK "Cycle Execution"
+TITLE = "Main Program Sweep (Cycle)"
+VERSION : 0.1
+
+
+VAR_TEMP
+  OB1_EV_CLASS : BYTE ;	//Bits 0-3 = 1 (Coming event), Bits 4-7 = 1 (Event class 1)
+  OB1_SCAN_1 : BYTE ;	//1 (Cold restart scan 1 of OB 1), 3 (Scan 2-n of OB 1)
+  OB1_PRIORITY : BYTE ;	//Priority of OB Execution
+  OB1_OB_NUMBR : BYTE ;	//1 (Organization block 1, OB1)
+  OB1_RESERVED_1 : BYTE ;	//Reserved for system
+  OB1_RESERVED_2 : BYTE ;	//Reserved for system
+  OB1_PREV_CYCLE : INT ;	//Cycle time of previous OB1 scan (milliseconds)
+  OB1_MIN_CYCLE : INT ;	//Minimum cycle time of OB1 (milliseconds)
+  OB1_MAX_CYCLE : INT ;	//Maximum cycle time of OB1 (milliseconds)
+  OB1_DATE_TIME : DATE_AND_TIME ;	//Date and time OB1 started
+END_VAR
+BEGIN
+NETWORK
+TITLE =
+
+      A(    ; 
+      O     "start"; 
+      O     "x"; 
+      )     ; 
+      A     "stop"; 
+      =     "x"; 
+NETWORK
+TITLE =
+
+      A     "start"; 
+      R     C      1; 
+      R     C      2; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A     "sensor5"; 
+      FN    M      5.6; 
+      CU    C      1; 
+      BLD   101; 
+      NOP   0; 
+      NOP   0; 
+      A     "f"; 
+      R     C      1; 
+      L     C      1; 
+      T     MW    10; 
+      NOP   0; 
+      NOP   0; 
+NETWORK
+TITLE =
+
+      L     MW    10; 
+      L     2; 
+      ==I   ; 
+      =     "b"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      O     "b"; 
+      O     "c"; 
+      )     ; 
+      AN    "f"; 
+      =     "c"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A     "pusher_front"; 
+      FN    M      2.3; 
+      CU    C      2; 
+      BLD   101; 
+      NOP   0; 
+      NOP   0; 
+      A     "n"; 
+      R     C      2; 
+      L     C      2; 
+      T     MW    16; 
+      NOP   0; 
+      NOP   0; 
+NETWORK
+TITLE =
+
+      L     MW    16; 
+      L     2; 
+      ==I   ; 
+      =     "h"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      O     "h"; 
+      O     "k"; 
+      )     ; 
+      AN    "n"; 
+      =     "k"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      AN    "a"; 
+      AN    "g"; 
+      =     "conveyor_6m"; 
+      =     "conveyor_2m"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      AN    "e"; 
+      =     "green_conveyor"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      AN    "m"; 
+      =     "blue_conveyor"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      O     "sensor2"; 
+      O     "a"; 
+      )     ; 
+      AN    "c"; 
+      =     "a"; 
+NETWORK
+TITLE =
+
+      A(    ; 
+      A     "sensor2"; 
+      FN    M      3.0; 
+      O     "f"; 
+      )     ; 
+      AN    "a"; 
+      A     "x"; 
+      =     "f"; 
+NETWORK
+TITLE =
+
+      A(    ; 
+      O     "sensor4"; 
+      O     "e"; 
+      )     ; 
+      AN    "sensor2"; 
+      A     "x"; 
+      =     "e"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      O     "sensor3"; 
+      O     "g"; 
+      )     ; 
+      AN    "k"; 
+      =     "g"; 
+NETWORK
+TITLE =
+
+      A(    ; 
+      A     "sensor3"; 
+      FN    M      3.1; 
+      O     "n"; 
+      )     ; 
+      AN    "g"; 
+      A     "x"; 
+      =     "n"; 
+NETWORK
+TITLE =
+
+      A(    ; 
+      O     "sensor1"; 
+      O     "m"; 
+      )     ; 
+      AN    "pusher_front"; 
+      A     "x"; 
+      =     "m"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      A     "sensor3"; 
+      AN    "blue_conveyor"; 
+      A     "pusher_back"; 
+      O     "y"; 
+      )     ; 
+      AN    "k"; 
+      AN    "j"; 
+      =     "y"; 
+NETWORK
+TITLE =
+
+      A     "x"; 
+      A(    ; 
+      O     "pusher_front"; 
+      O     "j"; 
+      )     ; 
+      AN    "pusher_back"; 
+      =     "j"; 
+NETWORK
+TITLE =
+
+      A     "y"; 
+      =     "pusher"; 
+END_ORGANIZATION_BLOCK
+

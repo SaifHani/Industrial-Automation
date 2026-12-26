@@ -9,6 +9,7 @@ Hi, I'm **Saif Aldin Hany**. This repository collects my industrial automation p
 | # | Project | PLC / Tools | Level | Link |
 |---|---|---|---|---|
 | 01 | **Pivot Arm Sorter** – conveyor line with a sensor-triggered pivot arm and timed return | S7-300 (CPU 312), STEP 7, PLCSIM, Factory I/O | Beginner | [Open project](pivot_project_1/) |
+| 02 | **The Dual Assembly** – two-station box filling line: 2 green parts by conveyor, then 2 blue parts by pusher | S7-300 (CPU 312), STEP 7, PLCSIM, Factory I/O | Intermediate | [Open project](dual_assembly_project_2/) |
 
 *More projects coming soon: TIA Portal (S7-1200/1500), WinCC HMI, and more complex sequences.*
 
@@ -40,4 +41,4 @@ The `source/` folder lets you read the PLC code directly on GitHub without insta
 ## Contact
 
 - GitHub: [SaifHani](https://github.com/SaifHani)
-- LinkedIn: www.linkedin.com/in/saif-hany
+- LinkedIn: *add your link here*
