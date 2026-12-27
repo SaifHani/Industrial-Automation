@@ -119,6 +119,8 @@ dual_assembly_project_2/
 │   ├── Dual_Asm_source.AWL      ← OB1 program as STL text
 │   ├── Dual_Asm_Symbols.asc     ← symbol table (I/O list)
 │   └── dual_asm_hw.cfg          ← hardware configuration
+├── development/
+│   └── early_version_ob1_online.png ← screenshot from an early phase
 └── factory_io/
     ├── Double The Colors.factoryio  ← Factory I/O scene
     ├── production.jpeg              ← scene screenshot
@@ -137,6 +139,16 @@ dual_assembly_project_2/
 5. Open `factory_io/Double The Colors.factoryio` in Factory I/O.
 6. In Factory I/O: **File → Drivers**, select **Siemens S7-PLCSIM**, connect, and check the I/O mapping matches the I/O list above.
 7. Start the simulation and press **Start**.
+
+---
+
+## Development Phases
+
+### Early version – testing the first networks online
+
+![Early version of OB1 in online monitor mode](development/early_version_ob1_online.png)
+
+An early stage of the program, monitored online with S7-PLCSIM (CPU in RUN). The start/stop latch (Network 1) was tested first. At this point the main conveyors were stopped only by the station 1 latches (`a`, `c`). In the final program the conveyors moved to Network 9 and stop for either station (`a` or `g`), and Network 2 resets the counters on Start.
 
 ---
 
